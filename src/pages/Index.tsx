@@ -194,12 +194,13 @@ const Nav = () => {
         href="https://stillliferetreat.com"
         target="_blank"
         rel="noopener noreferrer"
-        style={{
-          fontFamily: fonts.heading, fontSize: "15px", letterSpacing: "3px",
-          textTransform: "uppercase", color: C.gold, cursor: "pointer", textDecoration: "none",
-        }}
+        style={{ display: "flex", alignItems: "center", textDecoration: "none" }}
       >
-        Still Life Retreat
+        <img
+          className={scrolled ? "nav-logo nav-logo-scrolled" : "nav-logo"}
+          src={`${import.meta.env.BASE_URL}still-life-retreat-logo.png`}
+          alt="Still Life Retreat"
+        />
       </a>
 
       <div style={{ display: "flex", gap: "32px" }} className="nav-desktop">

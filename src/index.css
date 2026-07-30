@@ -97,9 +97,22 @@
   .nav-mobile-btn { display: none !important; }
 }
 
+/* Nav logo. Sized entirely here — no inline height — so the scrolled and mobile
+   variants resolve by normal cascade instead of fighting an inline style. */
+.nav-logo {
+  height: 46px;
+  width: auto;
+  display: block;
+  transition: height 0.4s ease;
+}
+.nav-logo-scrolled { height: 38px; }
+
 @media (max-width: 600px) {
   .band-photo-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .waiver-form-grid { grid-template-columns: 1fr !important; }
+  /* Smaller on mobile so the wordmark never crowds the menu button. */
+  .nav-logo { height: 34px; }
+  .nav-logo-scrolled { height: 30px; }
 }
 
 /* Three ticket tiers stay on one row from tablet up; auto-fit handles the collapse below. */
