@@ -347,7 +347,7 @@ const Hero = () => (
         <a href="https://stillliferetreat.com" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>Still Life Retreat</a> &nbsp;·&nbsp; Durham, Ontario
       </p>
       <p style={{ fontFamily: fonts.body, fontSize: "14px", color: C.creamMuted, fontStyle: "italic", marginTop: "4px" }}>
-        Limited trailer space, very limited Airbnb room space. &nbsp;·&nbsp; Leave No Trace event
+        Limited shared RV bedspace, very limited Airbnb bedspace. &nbsp;·&nbsp; Leave No Trace event
       </p>
     </div>
 
@@ -419,8 +419,9 @@ const Evening = () => (
               optional; they're the price of admission to the atmosphere.
             </p>
             <p style={{ marginBottom: "0" }}>
-              Stargazing space is available. Trailer space is available for a fee. Very limited Airbnb space is available. And when the last note fades into
-              the trees, you'll wish the twenties never ended.
+              Stargazing space is available. Shared RV bedspace is available for a fee, and a very
+              limited number of Airbnb bedspaces include shower and bathroom access. And when the
+              last note fades into the trees, you'll wish the twenties never ended.
             </p>
           </div>
         </DecoBorderFrame>
@@ -440,7 +441,7 @@ const Evening = () => (
           {[
             { icon: "🎭", title: "Costume Required", desc: "Flapper dresses, zoot suits, and all the jazz-age glamour you can muster." },
             { icon: "🌲", title: "Leave No Trace", desc: "We honour the land. Pack in, pack out, and leave only footprints." },
-            { icon: "🛖", title: "Very Limited Bed Spaces", desc: "Text 647-300-2442 to inquire. Please identify the event and yourself." },
+            { icon: "🛖", title: "Very Limited Bed Spaces", desc: "Shared Airbnb and RV bedspaces are available. Text 647-300-2442 to inquire. Please identify the event and yourself." },
             { icon: "🍽", title: "Light Passed Hors d'oeuvres", desc: "Light passed hors d'oeuvres will be served." },
           ].map((item) => (
             <div key={item.title} style={{ padding: "24px 16px" }}>
@@ -698,6 +699,43 @@ const Venue = () => (
 );
 
 // ─── TICKETS SECTION ────────────────────────────────────────────────────────
+type TicketTier = {
+  /** Value sent to the create-checkout Edge Function; must exist in its TICKETS map. */
+  key: string;
+  label: string;
+  /** Whole dollars, CAD. Must match the Stripe Price attached to this tier. */
+  price: string;
+  desc: string;
+  /** Gold 2px border + tinted background. Use on at most one tier. */
+  featured?: boolean;
+  badge?: string;
+};
+
+const TICKET_TIERS: TicketTier[] = [
+  {
+    key: "general-admission",
+    label: "General Admission",
+    price: "75",
+    desc: "Entry to the evening. Music, food, and atmosphere included.",
+  },
+  {
+    // Legacy key: this is the $100 shared RV bedspace. Do not rename — see README.
+    key: "bed-space",
+    label: "RV Shared Bedspace",
+    price: "100",
+    desc: "Shared bedspace in one of the on-site luxury RVs, with shared restroom access. Includes entry to the evening.",
+    badge: "Limited",
+  },
+  {
+    key: "airbnb-bed-space",
+    label: "Airbnb Shared Bedspace",
+    price: "150",
+    desc: "Shared bedspace inside the Airbnb, with shower and bathroom access. Includes entry to the evening.",
+    featured: true,
+    badge: "Very Limited",
+  },
+];
+
 const Tickets = () => {
   const [waiverOpen, setWaiverOpen] = useState(false);
   const [selectedTicket, setSelectedTicket] = useState<{ type: string; label: string } | null>(null);
@@ -721,74 +759,66 @@ const Tickets = () => {
               <span style={{ color: C.gold }}>at the Table</span>
             </h2>
             <p style={{ ...bodyStyle, maxWidth: "560px", margin: "0 auto" }}>
-              Bed spaces are first-come, first-served and shared. The Airbnb accommodates up to 10 guests. There are 4 trailers sleeping up to 8 total. $100/person. All accommodation is at the discretion of the property owner. All ticket holders must complete a waiver prior to the event.
+              Bedspaces are shared, first-come, first-served, and limited. The Airbnb sleeps up to 10 guests at $150 per person and includes shower and bathroom access. Four shared luxury RVs sleep 8 guests in total at $100 per person, with shared restroom access. Both include entry to the evening. All accommodation is at the discretion of the property owner. All ticket holders must complete a waiver prior to the event.
             </p>
           </div>
         </RevealSection>
 
         <RevealSection delay={0.15}>
           <div
+            className="ticket-grid"
             style={{
-              display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "24px", maxWidth: "700px", margin: "0 auto",
+              display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "24px", maxWidth: "960px", margin: "0 auto",
             }}
           >
-            {/* General Admission */}
-            <div style={{ border: `1px solid ${C.border}`, padding: "40px 28px", textAlign: "center", background: "rgba(13,74,71,0.2)", position: "relative" }}>
-              <p style={{ fontFamily: fonts.heading, fontSize: "11px", letterSpacing: "3px", textTransform: "uppercase", color: C.creamMuted, marginBottom: "16px" }}>
-                General Admission
-              </p>
-              <p style={{ fontFamily: fonts.display, fontSize: "48px", fontWeight: 700, color: C.cream, marginBottom: "8px" }}>
-                $<span style={{ color: C.gold }}>75</span>
-              </p>
-              <p style={{ ...bodyStyle, fontSize: "14px", marginBottom: "28px" }}>
-                Entry to the evening. Music, food, and atmosphere included.
-              </p>
-              <button
-                onClick={() => handlePurchaseClick("general-admission", "General Admission")}
-                style={{
-                  display: "inline-block", fontFamily: fonts.heading, fontSize: "12px",
-                  letterSpacing: "3px", textTransform: "uppercase", color: C.bgAlt,
-                  background: `linear-gradient(135deg, ${C.gold}, ${C.goldLight})`,
-                  padding: "14px 36px", border: "none", cursor: "pointer", transition: "all 0.3s ease",
-                }}
-              >
-                Purchase
-              </button>
-            </div>
-
-            {/* Cabin Experience */}
-            <div style={{ border: `2px solid ${C.gold}`, padding: "40px 28px", textAlign: "center", background: "rgba(201,151,58,0.06)", position: "relative" }}>
+            {TICKET_TIERS.map((tier) => (
               <div
+                key={tier.key}
                 style={{
-                  position: "absolute", top: "-12px", left: "50%", transform: "translateX(-50%)",
-                  background: C.gold, color: C.bgAlt, fontFamily: fonts.heading,
-                  fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", padding: "4px 16px",
+                  border: tier.featured ? `2px solid ${C.gold}` : `1px solid ${C.border}`,
+                  padding: "40px 28px", textAlign: "center",
+                  background: tier.featured ? "rgba(201,151,58,0.06)" : "rgba(13,74,71,0.2)",
+                  position: "relative",
+                  // Descriptions differ in length; keep the Purchase buttons on one line.
+                  display: "flex", flexDirection: "column",
                 }}
               >
-                Limited
+                {tier.badge && (
+                  <div
+                    style={{
+                      position: "absolute", top: "-12px", left: "50%", transform: "translateX(-50%)",
+                      background: C.gold, color: C.bgAlt, fontFamily: fonts.heading,
+                      fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase",
+                      padding: "4px 16px", whiteSpace: "nowrap",
+                    }}
+                  >
+                    {tier.badge}
+                  </div>
+                )}
+                <p style={{ fontFamily: fonts.heading, fontSize: "11px", letterSpacing: "3px", textTransform: "uppercase", color: C.creamMuted, marginBottom: "16px" }}>
+                  {tier.label}
+                </p>
+                <p style={{ fontFamily: fonts.display, fontSize: "48px", fontWeight: 700, color: C.cream, marginBottom: "8px" }}>
+                  $<span style={{ color: C.gold }}>{tier.price}</span>
+                </p>
+                <p style={{ ...bodyStyle, fontSize: "14px", marginBottom: "28px" }}>
+                  {tier.desc}
+                </p>
+                <button
+                  onClick={() => handlePurchaseClick(tier.key, tier.label)}
+                  style={{
+                    fontFamily: fonts.heading, fontSize: "12px",
+                    letterSpacing: "3px", textTransform: "uppercase", color: C.bgAlt,
+                    background: `linear-gradient(135deg, ${C.gold}, ${C.goldLight})`,
+                    padding: "14px 36px", border: "none", cursor: "pointer", transition: "all 0.3s ease",
+                    marginTop: "auto", alignSelf: "center",
+                  }}
+                >
+                  Purchase
+                </button>
               </div>
-              <p style={{ fontFamily: fonts.heading, fontSize: "11px", letterSpacing: "3px", textTransform: "uppercase", color: C.creamMuted, marginBottom: "16px" }}>
-                Bed Space
-              </p>
-              <p style={{ fontFamily: fonts.display, fontSize: "48px", fontWeight: 700, color: C.cream, marginBottom: "8px" }}>
-                $<span style={{ color: C.gold }}>100</span>
-              </p>
-              <p style={{ ...bodyStyle, fontSize: "14px", marginBottom: "28px" }}>
-                Bed and restroom access (shared).
-              </p>
-              <button
-                onClick={() => handlePurchaseClick("bed-space", "Bed Space")}
-                style={{
-                  display: "inline-block", fontFamily: fonts.heading, fontSize: "12px",
-                  letterSpacing: "3px", textTransform: "uppercase", color: C.bgAlt,
-                  background: `linear-gradient(135deg, ${C.gold}, ${C.goldLight})`,
-                  padding: "14px 36px", border: "none", cursor: "pointer", transition: "all 0.3s ease",
-                }}
-              >
-                Purchase
-              </button>
-            </div>
+            ))}
           </div>
         </RevealSection>
       </div>

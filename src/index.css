@@ -101,3 +101,8 @@
   .band-photo-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .waiver-form-grid { grid-template-columns: 1fr !important; }
 }
+
+/* Three ticket tiers stay on one row from tablet up; auto-fit handles the collapse below. */
+@media (min-width: 700px) {
+  .ticket-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}

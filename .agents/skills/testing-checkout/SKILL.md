@@ -15,10 +15,12 @@ description: Test the Web Weaver event ticket checkout flow end-to-end through t
 
 - The ticket cards are reachable from the `Get Your Ticket` CTA.
 - General Admission opens `Liability Waiver Agreement - General Admission`.
-- Bed Space opens `Liability Waiver Agreement - Bed Space`.
+- RV Shared Bedspace opens `Liability Waiver Agreement - RV Shared Bedspace`.
+- Airbnb Shared Bedspace opens `Liability Waiver Agreement - Airbnb Shared Bedspace`.
 - The waiver submit button stays disabled until required name, email, and agreement checkbox are completed.
 - Submitting the waiver redirects to Stripe Checkout.
 - Stripe Checkout displays saved live product names and one-time CAD prices, not old inline/ad-hoc product names.
+- The $100 tier's Stripe product was historically named "Shared Luxury Trailer Space". Confirm it now reads `RV Shared Bedspace` so the Stripe page matches the website card.
 
 ## Stripe validation
 
@@ -45,6 +47,7 @@ For full production confidence, verify the Supabase project `ikkqxadrlmyyawrcxhp
 - `STRIPE_SECRET_KEY`
 - `STRIPE_GENERAL_ADMISSION_PRICE_ID`
 - `STRIPE_BED_SPACE_PRICE_ID`
+- `STRIPE_AIRBNB_BED_SPACE_PRICE_ID`
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `SUPABASE_ANON_KEY`
 

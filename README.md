@@ -24,6 +24,7 @@ Supabase Edge Function secrets needed in the same project:
 STRIPE_SECRET_KEY=<Stripe secret key>
 STRIPE_GENERAL_ADMISSION_PRICE_ID=price_1TagyX949kCD6D1UPkI7s3Kf
 STRIPE_BED_SPACE_PRICE_ID=price_1TagyX949kCD6D1Uav8NFRFU
+STRIPE_AIRBNB_BED_SPACE_PRICE_ID=price_1TyjgY949kCD6D1Ubu4MUPd9
 SUPABASE_SERVICE_ROLE_KEY=<service role key from project ikkqxadrlmyyawrcxhph>
 SUPABASE_ANON_KEY=<anon key from project ikkqxadrlmyyawrcxhph>
 GOOGLE_SERVICE_ACCOUNT_KEY=<Google service account JSON>
@@ -32,6 +33,20 @@ MAILERLITE_API_KEY=<MailerLite API key>
 MAILERLITE_GROUP_ID_WAIVER=<MailerLite group id>
 MAILERLITE_GROUP_ID_PURCHASER=<optional purchaser group id>
 ```
+
+### Ticket type to Stripe product mapping
+
+Stripe account `acct_1Ta232949kCD6D1U` ("Roaring 20s Live"). All three prices must stay
+one-time CAD — `create-checkout` uses `mode: "payment"`, which Stripe rejects for recurring prices.
+
+| Ticket key | Public label | Stripe product | Price |
+| --- | --- | --- | --- |
+| `general-admission` | General Admission | Still Life Retreat — General Admission | $75 |
+| `bed-space` | RV Shared Bedspace | Still Life Retreat — RV Shared Bedspace (`prod_UZpOBVor5pC4Qq`) | $100 |
+| `airbnb-bed-space` | Airbnb Shared Bedspace | Still Life Retreat — Airbnb Shared Bedspace (`prod_Uyh4VHQU2SqJ3K`) | $150 |
+
+The `bed-space` product was renamed from "Still Life Retreat — Bed Space" (originally "Shared Luxury
+Trailer Space") on 2026-07-30. Renaming does not change the price ID, so the secret was unaffected.
 
 ## Checkout troubleshooting
 
@@ -46,7 +61,11 @@ MAILERLITE_GROUP_ID_PURCHASER=<optional purchaser group id>
 ## Client content requests noted
 
 - FAQ should state that camping is available.
-- Shared luxury trailer space should be described as available for $100 per person per night.
+- Shared RV bedspace (ticket key `bed-space`) is $100 per person per night with shared restroom
+  access. Shared Airbnb bedspace (ticket key `airbnb-bed-space`) is $150 per person per night and
+  includes shower and bathroom access. Both include entry to the evening. The `bed-space` key is
+  intentionally unchanged from when the tier was labelled "Bed Space" / "Shared Luxury Trailer
+  Space", so historical `waivers` and `stripe_orders` rows stay unambiguous.
 - Early Bird checkout copy should mention May 5, 2026.
 - Adult wording should include babies in arms where relevant.
 - Mobile waiver flow should keep the submit/payment button reachable after the waiver form is completed.
