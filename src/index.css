@@ -97,6 +97,18 @@
   .nav-mobile-btn { display: none !important; }
 }
 
+/* Hero decorative frame. `top` must clear the fixed nav, whose height is
+   24px padding + 46px logo + 24px padding = 94px (78px on mobile). Keeping the
+   frame's left edge inset from the logo's 34px gutter stops the corner bracket
+   from sharing an edge with the logo. */
+.hero-deco-frame {
+  position: absolute;
+  top: 118px;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+}
+
 /* Nav logo. Sized entirely here — no inline height — so the scrolled and mobile
    variants resolve by normal cascade instead of fighting an inline style. */
 .nav-logo {
@@ -113,6 +125,8 @@
   /* Smaller on mobile so the wordmark never crowds the menu button. */
   .nav-logo { height: 34px; }
   .nav-logo-scrolled { height: 30px; }
+  /* Shorter nav on mobile, so the frame can sit higher without crowding. */
+  .hero-deco-frame { top: 100px; }
 }
 
 /* Three ticket tiers stay on one row from tablet up; auto-fit handles the collapse below. */

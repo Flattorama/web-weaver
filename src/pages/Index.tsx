@@ -182,7 +182,7 @@ const Nav = () => {
     <nav
       style={{
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000,
-        padding: scrolled ? "12px 24px" : "20px 24px",
+        padding: scrolled ? "14px 34px" : "24px 34px",
         background: scrolled ? "rgba(9,26,24,0.95)" : "transparent",
         backdropFilter: scrolled ? "blur(12px)" : "none",
         borderBottom: scrolled ? `1px solid ${C.border}` : "none",
@@ -245,7 +245,7 @@ const Nav = () => {
           <button
             onClick={() => setMenuOpen(false)}
             style={{
-              position: "absolute", top: "20px", right: "24px",
+              position: "absolute", top: "24px", right: "34px",
               background: "none", border: "none", color: C.gold,
               fontSize: "28px", cursor: "pointer",
             }}
@@ -283,10 +283,8 @@ const Hero = () => (
     }}
   >
     <div
-      style={{
-        position: "absolute", top: "60px", left: "20px", right: "20px", bottom: "20px",
-        border: `1px solid ${C.border}`, pointerEvents: "none",
-      }}
+      className="hero-deco-frame"
+      style={{ border: `1px solid ${C.border}`, pointerEvents: "none" }}
     >
       <DecoCorner style={{ position: "absolute", top: -1, left: -1 }} />
       <DecoCorner style={{ position: "absolute", top: -1, right: -1, transform: "scaleX(-1)" }} />
