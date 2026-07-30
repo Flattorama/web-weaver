@@ -719,17 +719,17 @@ const TICKET_TIERS: TicketTier[] = [
     desc: "Entry to the evening. Music, food, and atmosphere included.",
   },
   {
-    // Legacy key: this is the $100 shared RV bedspace. Do not rename — see README.
+    // Legacy key: this is the $175 shared RV bedspace. Do not rename — see README.
     key: "bed-space",
     label: "RV Shared Bedspace",
-    price: "100",
+    price: "175",
     desc: "Shared bedspace in one of the on-site luxury RVs, with shared restroom access. Includes entry to the evening.",
     badge: "Limited",
   },
   {
     key: "airbnb-bed-space",
     label: "Airbnb Shared Bedspace",
-    price: "150",
+    price: "225",
     desc: "Shared bedspace inside the Airbnb, with shower and bathroom access. Includes entry to the evening.",
     featured: true,
     badge: "Very Limited",
@@ -759,7 +759,7 @@ const Tickets = () => {
               <span style={{ color: C.gold }}>at the Table</span>
             </h2>
             <p style={{ ...bodyStyle, maxWidth: "560px", margin: "0 auto" }}>
-              Bedspaces are shared, first-come, first-served, and limited. The Airbnb sleeps up to 10 guests at $150 per person and includes shower and bathroom access. Four shared luxury RVs sleep 8 guests in total at $100 per person, with shared restroom access. Both include entry to the evening. All accommodation is at the discretion of the property owner. All ticket holders must complete a waiver prior to the event.
+              Bedspaces are shared, first-come, first-served, and limited. The Airbnb sleeps up to 10 guests at $225 per person and includes shower and bathroom access. Four shared luxury RVs sleep 8 guests in total at $175 per person, with shared restroom access. Both include entry to the evening. All accommodation is at the discretion of the property owner. All ticket holders must complete a waiver prior to the event.
             </p>
           </div>
         </RevealSection>

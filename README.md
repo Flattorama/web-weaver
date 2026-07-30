@@ -23,8 +23,8 @@ Supabase Edge Function secrets needed in the same project:
 ```text
 STRIPE_SECRET_KEY=<Stripe secret key>
 STRIPE_GENERAL_ADMISSION_PRICE_ID=price_1TagyX949kCD6D1UPkI7s3Kf
-STRIPE_BED_SPACE_PRICE_ID=price_1TagyX949kCD6D1Uav8NFRFU
-STRIPE_AIRBNB_BED_SPACE_PRICE_ID=price_1TyjgY949kCD6D1Ubu4MUPd9
+STRIPE_BED_SPACE_PRICE_ID=price_1Tytsi949kCD6D1Uq0MrEqDh
+STRIPE_AIRBNB_BED_SPACE_PRICE_ID=price_1Tytv1949kCD6D1UG7e9w5W0
 SUPABASE_SERVICE_ROLE_KEY=<service role key from project ikkqxadrlmyyawrcxhph>
 SUPABASE_ANON_KEY=<anon key from project ikkqxadrlmyyawrcxhph>
 GOOGLE_SERVICE_ACCOUNT_KEY=<Google service account JSON>
@@ -42,11 +42,20 @@ one-time CAD — `create-checkout` uses `mode: "payment"`, which Stripe rejects 
 | Ticket key | Public label | Stripe product | Price |
 | --- | --- | --- | --- |
 | `general-admission` | General Admission | Still Life Retreat — General Admission | $75 |
-| `bed-space` | RV Shared Bedspace | Still Life Retreat — RV Shared Bedspace (`prod_UZpOBVor5pC4Qq`) | $100 |
-| `airbnb-bed-space` | Airbnb Shared Bedspace | Still Life Retreat — Airbnb Shared Bedspace (`prod_Uyh4VHQU2SqJ3K`) | $150 |
+| `bed-space` | RV Shared Bedspace | Still Life Retreat — RV Shared Bedspace (`prod_UZpOBVor5pC4Qq`) | $175 |
+| `airbnb-bed-space` | Airbnb Shared Bedspace | Still Life Retreat — Airbnb Shared Bedspace (`prod_Uyh4VHQU2SqJ3K`) | $225 |
 
 The `bed-space` product was renamed from "Still Life Retreat — Bed Space" (originally "Shared Luxury
 Trailer Space") on 2026-07-30. Renaming does not change the price ID, so the secret was unaffected.
+
+Accommodation prices were raised on 2026-07-30: RV $100 to $175, Airbnb $150 to $225. Each raise
+means a NEW Stripe price ID, so both secrets had to be updated — unlike a rename. Superseded price
+IDs, kept here so historical `stripe_orders` rows can still be traced:
+
+| Ticket key | Old price ID | Old amount |
+| --- | --- | --- |
+| `bed-space` | `price_1TagyX949kCD6D1Uav8NFRFU` | $100 |
+| `airbnb-bed-space` | `price_1TyjgY949kCD6D1Ubu4MUPd9` | $150 |
 
 ## Checkout troubleshooting
 
@@ -61,8 +70,8 @@ Trailer Space") on 2026-07-30. Renaming does not change the price ID, so the sec
 ## Client content requests noted
 
 - FAQ should state that camping is available.
-- Shared RV bedspace (ticket key `bed-space`) is $100 per person per night with shared restroom
-  access. Shared Airbnb bedspace (ticket key `airbnb-bed-space`) is $150 per person per night and
+- Shared RV bedspace (ticket key `bed-space`) is $175 per person per night with shared restroom
+  access. Shared Airbnb bedspace (ticket key `airbnb-bed-space`) is $225 per person per night and
   includes shower and bathroom access. Both include entry to the evening. The `bed-space` key is
   intentionally unchanged from when the tier was labelled "Bed Space" / "Shared Luxury Trailer
   Space", so historical `waivers` and `stripe_orders` rows stay unambiguous.

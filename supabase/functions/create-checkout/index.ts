@@ -12,12 +12,12 @@ const TICKETS: Record<string, { priceIdEnv: string }> = {
   "general-admission": {
     priceIdEnv: "STRIPE_GENERAL_ADMISSION_PRICE_ID",
   },
-  // Legacy key. Public label is "RV Shared Bedspace" ($100 CAD, shared restroom).
+  // Legacy key. Public label is "RV Shared Bedspace" ($175 CAD, shared restroom).
   // Kept as-is so existing waivers/stripe_orders rows stay unambiguous.
   "bed-space": {
     priceIdEnv: "STRIPE_BED_SPACE_PRICE_ID",
   },
-  // Public label is "Airbnb Shared Bedspace" ($150 CAD, includes shower and bathroom).
+  // Public label is "Airbnb Shared Bedspace" ($225 CAD, includes shower and bathroom).
   "airbnb-bed-space": {
     priceIdEnv: "STRIPE_AIRBNB_BED_SPACE_PRICE_ID",
   },

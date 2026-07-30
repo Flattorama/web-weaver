@@ -20,7 +20,8 @@ description: Test the Web Weaver event ticket checkout flow end-to-end through t
 - The waiver submit button stays disabled until required name, email, and agreement checkbox are completed.
 - Submitting the waiver redirects to Stripe Checkout.
 - Stripe Checkout displays saved live product names and one-time CAD prices, not old inline/ad-hoc product names.
-- The $100 tier's Stripe product was historically named "Shared Luxury Trailer Space". Confirm it now reads `RV Shared Bedspace` so the Stripe page matches the website card.
+- The RV tier's Stripe product was historically named "Shared Luxury Trailer Space". Confirm it now reads `RV Shared Bedspace` so the Stripe page matches the website card.
+- Accommodation prices changed on 2026-07-30 (RV to $175, Airbnb to $225), which issued new price IDs. Confirm each secret holds the current price ID, not a superseded one — a stale ID still resolves and sells at the old amount.
 
 ## Stripe validation
 
